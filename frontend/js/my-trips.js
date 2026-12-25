@@ -2,74 +2,188 @@
         VOYAGEAI MY TRIPS
 =========================================*/
 
+import { auth, db } from "../firebase/firebase-config.js";
+
+import {
+    collection,
+    query,
+    where,
+    getDocs,
+    deleteDoc,
+    doc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
 const searchInput = document.getElementById("searchTrip");
 const filterType = document.getElementById("filterType");
 const filterInterest = document.getElementById("filterInterest");
 
-const tripCards = document.querySelectorAll(".trip-card");
+const tripsGrid = document.getElementById("tripsGrid");
 const emptyState = document.querySelector(".empty-state");
+
+let allTrips = [];
+
+/*=========================================
+        LOAD TRIPS
+=========================================*/
+
+async function loadTrips() {
+
+    tripsGrid.innerHTML = "";
+    allTrips = [];
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        tripsGrid.innerHTML =
+            "<h2>Please login first.</h2>";
+
+        return;
+
+    }
+
+    const q = query(
+        collection(db, "trips"),
+        where("uid", "==", user.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    snapshot.forEach(document => {
+
+        allTrips.push({
+
+            id: document.id,
+
+            ...document.data()
+
+        });
+
+    });
+
+    renderTrips(allTrips);
+
+}
+
+/*=========================================
+        RENDER TRIPS
+=========================================*/
+
+function renderTrips(trips) {
+
+    tripsGrid.innerHTML = "";
+
+    if (trips.length === 0) {
+
+        emptyState.style.display = "block";
+        return;
+
+    }
+
+    emptyState.style.display = "none";
+
+    trips.forEach(item => {
+
+        const trip = item.tripData;
+
+        const card = document.createElement("div");
+
+        card.className = "trip-card";
+
+        card.innerHTML = `
+
+            <img src="${trip.image}" alt="Trip Image">
+
+            <div class="trip-content">
+
+                <h2>${trip.destination}</h2>
+
+                <p>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    ${trip.startDate} - ${trip.endDate}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-users"></i>
+                    ${trip.tripType}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-wallet"></i>
+                    ₹${trip.budget}
+                </p>
+
+                <div class="trip-buttons">
+
+                    <button
+                        class="view-btn"
+                        data-id="${item.id}">
+                        View
+                    </button>
+
+                    <button
+                        class="delete-btn"
+                        data-id="${item.id}">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        tripsGrid.appendChild(card);
+
+    });
+
+    addButtonEvents();
+
+}
 
 /*=========================================
         SEARCH + FILTER
 =========================================*/
 
-function filterTrips(){
+function filterTrips() {
 
-    let visible = 0;
-
-    tripCards.forEach(card=>{
-
-        const title =
-        card.querySelector("h2")
-        .textContent
-        .toLowerCase();
-
-        const type =
-        card.querySelectorAll("p")[1]
-        .textContent
-        .toLowerCase();
-
-        const search =
+    const search =
         searchInput.value.toLowerCase();
 
-        const tripType =
+    const type =
         filterType.value.toLowerCase();
 
-        let show = true;
+    const interest =
+        filterInterest.value.toLowerCase();
 
-        if(search && !title.includes(search)){
+    const filtered = allTrips.filter(item => {
 
-            show = false;
+        const trip = item.tripData;
 
-        }
+        const matchDestination =
+            trip.destination
+                .toLowerCase()
+                .includes(search);
 
-        if(tripType && !type.includes(tripType)){
+        const matchType =
+            !type ||
+            trip.tripType
+                .toLowerCase() === type;
 
-            show = false;
+        const matchInterest =
+            !interest ||
+            trip.interests
+                .toLowerCase() === interest;
 
-        }
-
-        card.style.display = show ? "block":"none";
-
-        if(show){
-
-            visible++;
-
-        }
+        return (
+            matchDestination &&
+            matchType &&
+            matchInterest
+        );
 
     });
 
-    if(visible===0){
-
-        emptyState.style.display="block";
-
-    }
-
-    else{
-
-        emptyState.style.display="none";
-
-    }
+    renderTrips(filtered);
 
 }
 
@@ -89,56 +203,93 @@ filterInterest.addEventListener(
 );
 
 /*=========================================
-        VIEW BUTTON
+        BUTTON EVENTS
 =========================================*/
 
-document.querySelectorAll(".view-btn")
-.forEach(button=>{
+function addButtonEvents() {
 
-    button.addEventListener("click",()=>{
+    document
+        .querySelectorAll(".delete-btn")
+        .forEach(button => {
 
-        window.location.href=
-        "trip-details.html";
+            button.onclick =
+                deleteTrip;
 
-    });
+        });
 
-});
+    document
+        .querySelectorAll(".view-btn")
+        .forEach(button => {
+
+            button.onclick =
+                viewTrip;
+
+        });
+
+}
 
 /*=========================================
-        DELETE BUTTON
+        DELETE
 =========================================*/
 
-document.querySelectorAll(".delete-btn")
-.forEach(button=>{
+async function deleteTrip(event) {
 
-    button.addEventListener("click",()=>{
+    const id =
+        event.target.dataset.id;
 
-        const confirmDelete =
-        confirm(
-            "Delete this trip?"
+    const confirmDelete =
+        confirm("Delete this trip?");
+
+    if (!confirmDelete)
+        return;
+
+    await deleteDoc(
+        doc(db, "trips", id)
+    );
+
+    loadTrips();
+
+}
+
+/*=========================================
+        VIEW
+=========================================*/
+
+function viewTrip(event) {
+
+    const id =
+        event.target.dataset.id;
+
+    const trip =
+        allTrips.find(
+            item => item.id === id
         );
 
-        if(!confirmDelete) return;
+    sessionStorage.setItem(
+        "tripData",
+        JSON.stringify(trip.tripData)
+    );
 
-        button
-        .closest(".trip-card")
-        .remove();
+    sessionStorage.setItem(
+        "aiTrip",
+        JSON.stringify(trip.aiTrip)
+    );
 
-        filterTrips();
+    window.location.href =
+        "trip-details.html";
 
-    });
-
-});
+}
 
 /*=========================================
-        LOAD SAVED TRIPS
+        AUTH
 =========================================*/
 
-window.addEventListener(
-    "DOMContentLoaded",
-    ()=>{
+auth.onAuthStateChanged(user => {
 
-        filterTrips();
+    if (user) {
+
+        loadTrips();
 
     }
-);
+
+});

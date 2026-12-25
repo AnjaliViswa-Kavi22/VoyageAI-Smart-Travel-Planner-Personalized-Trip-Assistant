@@ -222,15 +222,13 @@ body{
 
     width:90%;
 
+    max-width:1200px;
+
     margin:50px auto;
 
     display:grid;
 
-    grid-template-columns:1fr 1.3fr;
-
-    gap:40px;
-
-    align-items:start;
+    grid-template-columns:1fr;
 
 }
 
@@ -241,7 +239,7 @@ body{
 .contact-info{
 
     /* background:#fff; */
-    background: rgba(255,255,255,0.85);
+    background: rgba(6, 85, 137, 0.85);
     backdrop-filter: blur(15px);
     border-radius:var(--radius);
 
@@ -279,17 +277,19 @@ body{
 
 .contact-form{
 
-    /* background:#fff; */
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(15px);
+    width:100%;
 
-    border-radius:var(--radius);
+    background:rgba(6,66,126,.85);
 
-    padding:40px;
+    backdrop-filter:blur(20px);
 
-    border:1px solid var(--border);
+    border-radius:20px;
 
-    box-shadow:var(--shadow);
+    padding:45px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
 
 }
 
@@ -466,29 +466,31 @@ body{
 
     font-weight:600;
 
-    color:var(--dark);
+    color:#ffffff;
 
     font-size:15px;
+
+    letter-spacing:.3px;
 
 }
 
 .input-box input,
-
 .input-box select,
-
 .input-box textarea{
 
     width:100%;
 
     padding:15px 18px;
 
-    border:1px solid var(--border);
+    border:1px solid rgba(255,255,255,.15);
 
     border-radius:14px;
 
     font-size:15px;
 
-    background:#fff;
+    background:#ffffff;
+
+    color:#111827;
 
     outline:none;
 
@@ -509,14 +511,12 @@ body{
 ========================================== */
 
 .input-box input:focus,
-
 .input-box textarea:focus,
-
 .input-box select:focus{
 
-    border-color:var(--primary);
+    border-color:#3b82f6;
 
-    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+    box-shadow:0 0 0 4px rgba(59,130,246,.20);
 
 }
 
@@ -526,17 +526,38 @@ body{
 
 ::placeholder{
 
-    color:#94a3b8;
+    color:#9ca3af;
+
+    opacity:1;
 
 }
 
 /* ==========================================
             SELECT
 ========================================== */
-
 select{
 
     cursor:pointer;
+
+    color:#111827;
+
+}
+
+select option{
+
+    background:#ffffff;
+
+    color:#111827;
+
+    padding:12px;
+
+}
+
+select option:checked{
+
+    background:#2563eb;
+
+    color:#ffffff;
 
 }
 
@@ -622,16 +643,17 @@ select{
     margin-bottom:40px;
 
 }
+#contactMap{
 
-.map-placeholder{
+    width:100%;
 
-    /* background:#ffffff; */
-
-    border:1px solid var(--border);
+    height:450px;
 
     border-radius:20px;
 
-    padding:70px 30px;
+    overflow:hidden;
+
+    border:1px solid var(--border);
 
     box-shadow:var(--shadow);
 
@@ -639,39 +661,9 @@ select{
 
 }
 
-.map-placeholder:hover{
+#contactMap:hover{
 
     transform:translateY(-6px);
-
-}
-
-.map-placeholder i{
-
-    font-size:70px;
-
-    color:var(--primary);
-
-    margin-bottom:20px;
-
-}
-
-.map-placeholder h3{
-
-    font-size:28px;
-
-    margin-bottom:15px;
-
-    color:var(--dark);
-
-}
-
-.map-placeholder p{
-
-    color:var(--gray);
-
-    font-size:17px;
-
-    line-height:1.8;
 
 }
 
@@ -973,4 +965,8 @@ footer{
 
     }
 
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color:#6b7280 !important;
 }

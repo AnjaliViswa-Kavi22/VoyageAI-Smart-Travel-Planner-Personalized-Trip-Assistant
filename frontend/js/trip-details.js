@@ -1,239 +1,652 @@
-/* =====================================================
-   VoyageAI - Trip Details
-===================================================== */
+/* ==========================================
+   VOYAGEAI - TRIP DETAILS
+   PART 1
+========================================== */
+import { saveTripToFirestore } from "../firebase/firestore.js";
+import { loadWeather } from "./weather.js";
+import { loadMap } from "./maps.js";
+const trip = JSON.parse(sessionStorage.getItem("tripData"));
+loadMap(
+    trip.source,
+    trip.destination
+);
 
-console.log("Trip Details Loaded");
+loadWeather(trip.destination);
+document.addEventListener("DOMContentLoaded", () => {
 
-// =====================================
-// Get Stored Trip Data
-// =====================================
+    initializeTrip();
+    generateAITrip();
 
-const tripData =
-    JSON.parse(sessionStorage.getItem("tripData"));
+    const trip = JSON.parse(sessionStorage.getItem("tripData"));
 
-// =====================================
-// If No Data Found
-// =====================================
-
-if (!tripData) {
-
-    alert("No trip found!");
-
-    window.location.href = "create-trip.html";
-
-}
-
-// =====================================
-// Elements
-// =====================================
-
-const heroImage =
-    document.getElementById("heroImage");
-
-const tripTitle =
-    document.getElementById("tripTitle");
-
-const tripDates =
-    document.getElementById("tripDates");
-
-const tripDays =
-    document.getElementById("tripDays");
-
-const tripTravelers =
-    document.getElementById("tripTravelers");
-
-const tripBudget =
-    document.getElementById("tripBudget");
-
-const saveTripBtn =
-    document.getElementById("saveTripBtn");
-
-const demoMessage =
-    document.getElementById("demoMessage");
-
-// Optional (only if you add these spans in HTML)
-const tripType =
-    document.getElementById("tripType");
-
-const tripInterest =
-    document.getElementById("tripInterest");
-
-// =====================================
-// Fill Data
-// =====================================
-
-if (heroImage) {
-    heroImage.src = tripData.image;
-}
-
-tripTitle.textContent =
-`${tripData.destination} ${tripData.interest} ${tripData.tripType} Trip`;
-
-tripDates.textContent =
-`${tripData.startDate} → ${tripData.endDate}`;
-
-tripDays.textContent =
-tripData.days;
-
-tripTravelers.textContent =
-`${tripData.travelers} Traveler${tripData.travelers == "1" ? "" : "s"}`;
-
-tripBudget.textContent =
-"₹" + Number(tripData.budget).toLocaleString();
-
-if (tripType) {
-    tripType.textContent = tripData.tripType;
-}
-
-if (tripInterest) {
-    tripInterest.textContent = tripData.interest;
-}
-
-// =====================================
-// Demo Mode
-// =====================================
-
-if (tripData.demo) {
-
-    demoMessage.textContent =
-        "🔒 Demo Mode: Login to save this trip.";
-
-    saveTripBtn.innerHTML =
-        '<i class="ri-login-box-line"></i> Login to Save';
-
-}
-
-// =====================================
-// Save Button
-// =====================================
-
-saveTripBtn.addEventListener("click", () => {
-
-    if (tripData.demo) {
-
-        window.location.href = "login.html";
-
-    } else {
-
-        alert("✅ Trip Saved Successfully!");
-
-    }
-
+    loadMap(trip.destination);
 });
 
-// =====================================
-// Generate Demo AI Itinerary
-// =====================================
 
-const itinerary =
-document.querySelector(".timeline");
+/* ==========================================
+   GET TRIP DATA
+========================================== */
 
-const days =
-parseInt(tripData.days);
+function initializeTrip() {
 
-const interest =
-tripData.interest;
+    const tripData = JSON.parse(sessionStorage.getItem("tripData"));
 
-let activities = [
+    console.log("Trip Data Loaded:");
+    console.table(tripData);
 
-    "☀ Morning - Explore famous attractions",
-    "🍴 Afternoon - Enjoy local cuisine",
-    "📸 Evening - Sightseeing & Photography"
+    if (!tripData) {
+        alert("No trip data found!");
+        window.location.href = "create-trip.html";
+        return;
+    }
 
-];
+    displayTripSummary(tripData);
 
-// Customize itinerary based on interest
+    console.log("Summary Updated");
 
-switch (interest) {
+    loadHeroImage(tripData.image);
 
-    case "Adventure":
-
-        activities = [
-
-            "🥾 Morning - Trekking & Hiking",
-            "🚵 Afternoon - Adventure Activities",
-            "🔥 Evening - Campfire & Relax"
-
-        ];
-
-        break;
-
-    case "Romantic":
-
-        activities = [
-
-            "🌅 Morning - Beach Walk",
-            "🍷 Afternoon - Romantic Lunch",
-            "🌇 Evening - Sunset Cruise"
-
-        ];
-
-        break;
-
-    case "Luxury":
-
-        activities = [
-
-            "🏨 Morning - Luxury Hotel Experience",
-            "🛍 Afternoon - Premium Shopping",
-            "🍽 Evening - Fine Dining"
-
-        ];
-
-        break;
-
-    case "Culture":
-
-        activities = [
-
-            "🏛 Morning - Visit Museums",
-            "🎭 Afternoon - Explore Local Culture",
-            "🍛 Evening - Traditional Food Tour"
-
-        ];
-
-        break;
-
-    case "Nature":
-
-        activities = [
-
-            "🌿 Morning - Nature Park",
-            "🏞 Afternoon - Waterfalls & Lakes",
-            "🌌 Evening - Stargazing"
-
-        ];
-
-        break;
+    showLoading();
 
 }
 
-if (!isNaN(days) && itinerary) {
+function loadHeroImage(imageUrl) {
 
-    itinerary.innerHTML = "";
+    const heroImage = document.getElementById("heroImage");
 
-    for (let i = 1; i <= Math.min(days, 7); i++) {
+    heroImage.src = imageUrl;
 
-        itinerary.innerHTML += `
+}
 
-        <div class="day">
 
-            <h3>Day ${i}</h3>
+/* ==========================================
+   DISPLAY SUMMARY
+========================================== */
 
-            <ul>
+function displayTripSummary(trip) {
 
-                <li>${activities[0]}</li>
+    console.log("displayTripSummary() called");
+    console.log(trip);
+    console.log("duration =", trip.duration);
+    console.log("transport =", trip.transport);
+    console.log("accommodation =", trip.hotel);
+    console.log("interests =", trip.interest);
 
-                <li>${activities[1]}</li>
+    document.getElementById("tripDestination").textContent = trip.destination ?? "--";
 
-                <li>${activities[2]}</li>
+    document.getElementById("tripDates").textContent =
+        `${trip.startDate} - ${trip.endDate}`;
 
-            </ul>
+    document.getElementById("tripDuration").textContent =
+        trip.duration ?? "--";
+
+    document.getElementById("tripTravelers").textContent =
+        trip.travelers ?? "--";
+
+    document.getElementById("tripBudget").textContent =
+        trip.budget ?? "--";
+
+    document.getElementById("tripTransport").textContent =
+        trip.transport ?? "--";
+
+    document.getElementById("tripAccommodation").textContent =
+        trip.hotel ?? "--";
+
+    document.getElementById("tripInterests").textContent =
+        trip.interest ?? "--";
+
+    document.getElementById("tripTitle").textContent =
+        `${trip.destination} Trip`;
+
+}
+
+
+/* ==========================================
+   HERO IMAGE
+========================================== */
+
+
+/* ==========================================
+   LOADING SCREEN
+========================================== */
+
+function showLoading() {
+
+    const timeline = document.getElementById("timeline");
+
+    timeline.innerHTML = `
+
+        <div class="loading">
+
+            <div class="spinner"></div>
+
+            <h3>Generating AI Itinerary...</h3>
+
+            <p>Please wait a few seconds.</p>
 
         </div>
 
+    `;
+
+}
+
+
+/* ==========================================
+   HIDE LOADING
+========================================== */
+
+function hideLoading() {
+
+    document.getElementById("timeline").innerHTML = "";
+
+}
+/* ==========================================
+   AI DATA DISPLAY
+========================================== */
+
+function displayAITrip(aiData) {
+
+    hideLoading();
+
+    generateTimeline(aiData.days);
+
+    displayRecommendations(aiData);
+
+    displayBudget(aiData);
+
+}
+
+
+/* ==========================================
+   GENERATE ITINERARY
+========================================== */
+
+function generateTimeline(days) {
+
+    const timeline = document.getElementById("timeline");
+
+    timeline.innerHTML = "";
+
+    days.forEach(day => {
+
+        const card = document.createElement("div");
+
+        card.className = "day fade-in";
+
+        let activities = "";
+
+        day.activities.forEach(activity => {
+
+            activities += `
+
+                <li>${activity}</li>
+
+            `;
+
+        });
+
+        card.innerHTML = `
+
+            <h3>
+
+                <i class="ri-calendar-event-line"></i>
+
+                Day ${day.day}
+
+            </h3>
+
+            <ul>
+
+                ${activities}
+
+            </ul>
+
         `;
+
+        timeline.appendChild(card);
+
+    });
+
+}
+
+
+/* ==========================================
+   RECOMMENDATIONS
+========================================== */
+
+function displayRecommendations(aiData) {
+
+    document.getElementById("hotelName").textContent =
+        aiData.hotel || "--";
+
+    document.getElementById("restaurantList").textContent =
+        Array.isArray(aiData.restaurants)
+            ? aiData.restaurants.join(", ")
+            : "--";
+
+    document.getElementById("mustVisit").textContent =
+        Array.isArray(aiData.places)
+            ? aiData.places.join(", ")
+            : "--";
+
+    document.getElementById("travelTips").textContent =
+        aiData.travelTips || "--";
+
+}
+
+
+/* ==========================================
+   BUDGET BREAKDOWN
+========================================== */
+
+function displayBudget(aiData) {
+
+    const budget = aiData.budget || {};
+
+    document.getElementById("transportCost").textContent =
+        budget.transport || "--";
+
+    document.getElementById("hotelCost").textContent =
+        budget.hotel || "--";
+
+    document.getElementById("foodCost").textContent =
+        budget.food || "--";
+
+    document.getElementById("activityCost").textContent =
+        budget.activities || "--";
+
+}
+/* ==========================================
+   FLASK API CONFIG
+========================================== */
+
+const API_URL = "http://127.0.0.1:5000/generate-trip";
+
+
+/* ==========================================
+   GENERATE AI TRIP
+========================================== */
+
+async function generateAITrip() {
+
+    const tripData = JSON.parse(sessionStorage.getItem("tripData"));
+
+    console.log("Trip Data Sent To AI");
+    console.table(tripData);
+
+    if (!tripData) {
+
+        alert("Trip data not found!");
+        return;
+
+    }
+
+    try {
+
+        showLoading();
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(tripData)
+
+        });
+
+        if (!response.ok) {
+    const errorData = await response.json();
+
+    throw new Error(
+        errorData.error || `Server error: ${response.status}`
+    );
+}
+
+        const aiData = await response.json();
+
+        console.log("AI Response");
+        console.log(aiData);
+
+        cacheAIResponse(aiData);
+
+        displayAITrip(aiData);
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        showError(error.message);
 
     }
 
 }
+
+
+/* ==========================================
+   SHOW ERROR
+========================================== */
+
+function showError(message) {
+
+    const timeline = document.getElementById("timeline");
+
+    timeline.innerHTML = `
+
+        <div class="timeline-empty">
+
+            <i class="ri-error-warning-line"></i>
+
+            <h3>Something went wrong</h3>
+
+            <p>${message}</p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ==========================================
+   AUTO START AI GENERATION
+========================================== */
+
+// document.addEventListener("DOMContentLoaded", () => {
+
+//     generateAITrip();
+
+// });
+/* ==========================================
+   PART 4
+   SAVE • PDF • SHARE
+========================================== */
+
+
+/* ==========================================
+   SAVE TRIP
+========================================== */
+
+document.getElementById("saveTripBtn").addEventListener("click", saveTrip);
+
+async function saveTrip() {
+
+    const tripData = JSON.parse(sessionStorage.getItem("tripData"));
+    const aiTrip = JSON.parse(sessionStorage.getItem("aiTrip"));
+
+    if (!tripData || !aiTrip) {
+        alert("Nothing to save!");
+        return;
+    }
+
+    try {
+
+        const tripId = await saveTripToFirestore(
+            tripData,
+            aiTrip
+        );
+
+        console.log("Saved Trip ID:", tripId);
+
+        document.getElementById("statusMessage").textContent =
+            "✅ Trip saved successfully!";
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        document.getElementById("statusMessage").textContent =
+            "❌ " + error.message;
+
+    }
+
+}
+
+
+/* ==========================================
+   DOWNLOAD PDF
+========================================== */
+
+document.getElementById("downloadPdfBtn")
+.addEventListener("click", downloadPDF);
+
+function downloadPDF() {
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+
+    // Get trip data
+    const trip = JSON.parse(sessionStorage.getItem("tripData"));
+    const aiTrip = JSON.parse(sessionStorage.getItem("aiTrip"));
+
+    let y = 20;
+
+    // ===== Title =====
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(22);
+    doc.text("VoyageAI", 20, y);
+
+    y += 10;
+
+    doc.setFontSize(16);
+    doc.text("AI Travel Itinerary", 20, y);
+
+    y += 15;
+
+    // ===== Trip Summary =====
+    doc.setFontSize(12);
+    doc.setFont("helvetica", "normal");
+
+    doc.text(`Destination : ${trip.destination}`, 20, y); y += 8;
+    doc.text(`Dates : ${trip.startDate} - ${trip.endDate}`, 20, y); y += 8;
+    doc.text(`Duration : ${trip.duration}`, 20, y); y += 8;
+    doc.text(`Travelers : ${trip.travelers}`, 20, y); y += 8;
+    doc.text(`Budget : ₹${trip.budget}`, 20, y); y += 15;
+
+    // ===== Itinerary =====
+    doc.setFont("helvetica", "bold");
+    doc.text("AI Itinerary", 20, y);
+
+    y += 10;
+
+    doc.setFont("helvetica", "normal");
+
+    aiTrip.days.forEach(day => {
+
+        doc.setFont("helvetica", "bold");
+        doc.text(`Day ${day.day}`, 20, y);
+
+        y += 8;
+
+        doc.setFont("helvetica", "normal");
+
+        day.activities.forEach(activity => {
+
+            doc.text(`• ${activity}`, 28, y);
+
+            y += 7;
+
+        });
+
+        y += 5;
+
+    });
+
+    // ===== Recommendations =====
+    doc.setFont("helvetica", "bold");
+
+    doc.text("Hotel", 20, y);
+
+    y += 8;
+
+    doc.setFont("helvetica", "normal");
+
+    doc.text(aiTrip.hotel, 20, y);
+
+    y += 10;
+
+    doc.setFont("helvetica", "bold");
+
+    doc.text("Restaurants", 20, y);
+
+    y += 8;
+
+    doc.setFont("helvetica", "normal");
+
+    aiTrip.restaurants.forEach(r => {
+
+        doc.text(`• ${r}`, 25, y);
+
+        y += 7;
+
+    });
+
+    y += 5;
+
+    doc.setFont("helvetica", "bold");
+
+    doc.text("Travel Tips", 20, y);
+
+    y += 8;
+
+    doc.setFont("helvetica", "normal");
+
+    doc.text(aiTrip.travelTips, 20, y);
+
+    doc.save(`VoyageAI-${trip.destination}.pdf`);
+
+}
+
+
+/* ==========================================
+   SHARE TRIP
+========================================== */
+
+document.getElementById("shareTripBtn")
+.addEventListener("click", shareTrip);
+
+async function shareTrip() {
+
+    const destination =
+        document.getElementById("tripDestination").textContent;
+
+    const days =
+        document.getElementById("tripDuration").textContent;
+
+    const text =
+
+`🌍 VoyageAI Trip
+
+Destination : ${destination}
+
+Duration : ${days}
+
+Generated using VoyageAI ✈`;
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+
+                title:"VoyageAI Trip",
+
+                text:text
+
+            });
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    else{
+
+        navigator.clipboard.writeText(text);
+
+        alert("Trip copied to clipboard!");
+
+    }
+
+}
+
+
+/* ==========================================
+   STORE AI RESPONSE
+========================================== */
+
+function cacheAIResponse(aiData){
+
+    sessionStorage.setItem(
+
+        "aiTrip",
+
+        JSON.stringify(aiData)
+
+    );
+
+}
+
+
+/* ==========================================
+   UPDATE PART 3
+========================================== */
+
+/*
+
+Inside generateAITrip()
+
+AFTER
+
+const aiData = await response.json();
+
+ADD
+
+cacheAIResponse(aiData);
+
+BEFORE
+
+displayAITrip(aiData);
+
+Final code becomes
+
+const aiData = await response.json();
+
+cacheAIResponse(aiData);
+
+displayAITrip(aiData);
+
+*/
+
+
+/* ==========================================
+   PRINT STYLES
+========================================== */
+
+window.addEventListener("beforeprint",()=>{
+
+    document.getElementById("statusMessage").textContent="";
+
+});
+
+window.addEventListener("afterprint",()=>{
+
+    console.log("PDF Generated");
+
+});
+
+
+/* ==========================================
+   END
+========================================== */

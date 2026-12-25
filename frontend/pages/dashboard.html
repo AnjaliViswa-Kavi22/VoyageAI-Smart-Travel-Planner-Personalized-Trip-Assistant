@@ -14,6 +14,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="../css/theme.css">
+    <script type="module" src="../js/theme.js"></script>
 
     <!-- Font Awesome -->
 
@@ -75,39 +77,53 @@
 
         </ul>
 
-        <div class="nav-right">
+<div class="nav-right">
 
-            <button class="nav-btn">
+    <button class="nav-btn">
 
-                <i class="fa-solid fa-bell"></i>
+        <i class="fa-solid fa-bell"></i>
 
-            </button>
+    </button>
 
-            <button class="nav-btn">
+    <div class="theme-switch">
 
-                <i class="fa-solid fa-moon"></i>
+        <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-checkbox">
 
-            </button>
+        <label
+            for="themeToggle"
+            class="theme-label">
 
+            <i class="fa-solid fa-sun sun"></i>
 
-<a href="profile.html" class="profile">
+            <i class="fa-solid fa-moon moon"></i>
 
-    <img
-        id="profileImage"
-        src="../screenshots/user.png"
-        alt="Profile">
+            <span class="toggle-ball"></span>
 
-    <div>
-
-        <h4 id="userName">
-            Loading...
-        </h4>
+        </label>
 
     </div>
 
-</a>
+    <a href="profile.html" class="profile">
+
+        <img
+            id="profileImage"
+            src="../screenshots/user.png"
+            alt="Profile">
+
+        <div>
+
+            <h4 id="userName">
+                Loading...
+            </h4>
 
         </div>
+
+    </a>
+
+</div>
 
     </nav>
         <!-- ===================== HERO ===================== -->
@@ -142,113 +158,7 @@
 
     <!-- ===================== AI PLANNER ===================== -->
 
-    <section class="planner-card">
 
-        <h2>
-
-            Plan Your Next Journey
-
-        </h2>
-
-        <form class="planner-form">
-
-            <div class="input-box">
-
-                <label>Destination</label>
-
-                <input
-                    type="text"
-                    placeholder="Where do you want to go?">
-
-            </div>
-
-            <div class="input-box">
-
-                <label>Start Date</label>
-
-                <input type="date">
-
-            </div>
-
-            <div class="input-box">
-
-                <label>End Date</label>
-
-                <input type="date">
-
-            </div>
-
-            <div class="input-box">
-
-                <label>Budget</label>
-
-                <input
-                    type="number"
-                    placeholder="₹20,000">
-
-            </div>
-
-            <div class="input-box">
-
-                <label>Travelers</label>
-
-                <input
-                    type="number"
-                    placeholder="2">
-
-            </div>
-
-            <div class="input-box">
-
-                <label>Travel Interest</label>
-
-                <select id="interest">
-
-                    <option>🏕 Adventure</option>
-
-                    <option>❤️ Romantic</option>
-
-                    <option>💎 Luxury</option>
-
-                    <option>🏛 Culture</option>
-
-                    <option>🌿 Nature</option>
-
-                </select>
-
-            </div>
-
-            <div class="input-box trip-type-box">
-
-                <label>Trip Type</label>
-
-                <select id="tripType">
-
-                    <option>🧍 Solo</option>
-
-                    <option>❤️ Couple</option>
-
-                    <option>👨‍👩‍👧‍👦 Family</option>
-
-                    <option>👫 Friends</option>
-
-                    <option>💼 Business</option>
-
-                </select>
-
-            </div>
-
-            <button class="generate-btn">
-
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-
-                Generate AI Trip
-
-            </button>
-
-        </form>
-
-    </section>
 
     <!-- ===================== STATS ===================== -->
 
@@ -258,7 +168,7 @@
 
             <i class="fa-solid fa-route"></i>
 
-            <h2>05</h2>
+            <h2 id="totalTrips">0</h2>
 
             <p>Total Trips</p>
 
@@ -268,7 +178,7 @@
 
             <i class="fa-solid fa-wallet"></i>
 
-            <h2>₹45K</h2>
+            <h2 id="totalBudget">₹0</h2>
 
             <p>Total Budget</p>
 
@@ -278,7 +188,7 @@
 
             <i class="fa-solid fa-calendar-days"></i>
 
-            <h2>02</h2>
+            <h2 id="upcomingTrips">0</h2>
 
             <p>Upcoming</p>
 
@@ -288,7 +198,7 @@
 
             <i class="fa-solid fa-earth-americas"></i>
 
-            <h2>03</h2>
+            <h2 id="countriesVisited">0</h2>
 
             <p>Countries</p>
 
@@ -301,132 +211,47 @@
 
         <!-- Recent Trips -->
 
-        <div class="recent-trips card">
+<div class="recent-trips card">
 
-            <div class="card-title">
+    <div class="card-title">
 
-                <h2>Recent Trips</h2>
+        <h2>Recent Trips</h2>
 
-                <a href="my-trips.html">
+        <a href="my-trips.html">
+            View All →
+        </a>
 
-                    View All →
+    </div>
 
-                </a>
+    <div id="recentTripsContainer">
+        
+    </div>
 
-            </div>
-
-            <div class="trip-card">
-
-                <div>
-
-                    <h3>🏖 Goa</h3>
-
-                    <span>20 Jul - 25 Jul</span>
-
-                </div>
-
-                <button>
-
-                    View
-
-                </button>
-
-            </div>
-
-            <div class="trip-card">
-
-                <div>
-
-                    <h3>🏔 Ooty</h3>
-
-                    <span>10 Aug - 15 Aug</span>
-
-                </div>
-
-                <button>
-
-                    View
-
-                </button>
-
-            </div>
-
-            <div class="trip-card">
-
-                <div>
-
-                    <h3>🏙 Hyderabad</h3>
-
-                    <span>5 Sep - 8 Sep</span>
-
-                </div>
-
-                <button>
-
-                    View
-
-                </button>
-
-            </div>
-
-        </div>
+</div>
 
         <!-- Weather -->
 
-        <div class="weather card">
+<div class="weather card">
 
-            <h2>
+    <h2>
+        Today's Weather
+    </h2>
 
-                Today's Weather
+    <i id="weatherIcon" class="fa-solid fa-cloud-sun"></i>
 
-            </h2>
+    <h1 id="weatherTemp">
+        --°
+    </h1>
 
-            <i class="fa-solid fa-cloud-sun"></i>
+    <p id="weatherCity">
+        Loading...
+    </p>
 
-            <h1>
+    <span id="weatherCondition">
+        Loading...
+    </span>
 
-                28°
-
-            </h1>
-
-            <p>
-
-                Hyderabad
-
-            </p>
-
-            <span>
-
-                Sunny
-
-            </span>
-
-        </div>
-
-        <!-- AI Tips -->
-
-        <div class="ai-tips card">
-
-            <h2>
-
-                AI Travel Tip
-
-            </h2>
-
-            <p>
-
-                💡 Book your hotel at least 30 days before your trip to save up to 25%.
-
-            </p>
-
-            <button>
-
-                Ask VoyageAI
-
-            </button>
-
-        </div>
-
+</div>
     </section>
 
     <!-- ===================== FOOTER ===================== -->

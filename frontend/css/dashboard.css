@@ -316,7 +316,21 @@ button{
 
 .hero{
 
-    padding:70px 0 20px;
+    margin:35px auto 40px;
+
+    padding:70px 60px;
+
+    background:rgba(24,34,51,.75);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:28px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+    animation:fadeUp .8s ease;
 
 }
 
@@ -1221,4 +1235,82 @@ button{
 
 .profile:hover{
     opacity:0.85;
+}
+/*=========================
+    THEME SWITCH
+==========================*/
+
+.theme-switch{
+    display:flex;
+    align-items:center;
+}
+
+.theme-checkbox{
+    display:none;
+}
+
+.theme-label{
+    width:58px;
+    height:30px;
+    background:#d1d5db;
+    border-radius:50px;
+    position:relative;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8px;
+    transition:.3s;
+}
+
+.theme-label i{
+    font-size:13px;
+    z-index:2;
+}
+
+.sun{
+    color:#f59e0b;
+}
+
+.moon{
+    color:#1e3a8a;
+}
+
+.toggle-ball{
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:#fff;
+    border-radius:50%;
+    left:3px;
+    transition:.3s;
+}
+
+.theme-checkbox:checked + .theme-label{
+    background:#2563eb;
+}
+
+.theme-checkbox:checked + .theme-label .toggle-ball{
+    transform:translateX(28px);
+}
+footer{
+
+    width:100%;
+
+    padding:20px;
+
+    text-align:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#0f172a;
+
+    color:#ffffff;
+
+    font-size:15px;
+
 }

@@ -1,0 +1,334 @@
+/* ===================================================
+   VOYAGEAI GLOBAL THEME
+=================================================== */
+
+*{
+    transition:
+        background-color .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+:root{
+
+    --bg:#f5f7fb;
+    --surface:#ffffff;
+    --card:#ffffff;
+
+    --text:#222222;
+    --text-light:#666666;
+
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+
+    --border:#e5e7eb;
+
+    --shadow:
+        0 8px 24px rgba(0,0,0,.08);
+
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+body.dark-mode{
+
+    --bg:#0f172a;
+    --surface:#1e293b;
+    --card:#1e293b;
+
+    --text:#f8fafc;
+    --text-light:#cbd5e1;
+
+    --primary:#3b82f6;
+    --primary-hover:#60a5fa;
+
+    --border:#334155;
+
+    --shadow:
+        0 8px 24px rgba(0,0,0,.45);
+
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    box-shadow:var(--shadow);
+
+}
+
+.navbar a{
+
+    color:var(--text);
+
+}
+
+.logo{
+
+    color:var(--primary);
+
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+
+    color:inherit;
+
+}
+
+.nav-btn{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+}
+
+.nav-btn:hover{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card,
+.stat-card,
+.summary-card,
+.budget-card,
+.timeline-item,
+.hotel-card,
+.restaurant-card,
+.tip-card{
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select,
+textarea{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:var(--text-light);
+
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a{
+
+    color:var(--primary);
+
+}
+
+/* =========================
+   TEXT
+========================= */
+
+p,
+span,
+small{
+
+    color:var(--text-light);
+
+}
+
+h1,h2,h3,h4,h5,h6{
+
+    color:var(--text);
+
+}
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+
+    background:var(--card);
+
+    color:var(--text);
+
+}
+
+th,
+td{
+
+    border-color:var(--border);
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    background:var(--surface);
+
+    color:var(--text-light);
+
+    border-top:1px solid var(--border);
+
+}
+
+/* ===================================================
+   THEME SWITCH
+=================================================== */
+
+.theme-switch{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.theme-checkbox{
+
+    display:none;
+
+}
+
+.theme-label{
+
+    width:60px;
+
+    height:30px;
+
+    background:#d1d5db;
+
+    border-radius:50px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 8px;
+
+}
+
+.theme-label i{
+
+    font-size:13px;
+
+    z-index:2;
+
+}
+
+.sun{
+
+    color:#f59e0b;
+
+}
+
+.moon{
+
+    color:#1e3a8a;
+
+}
+
+.toggle-ball{
+
+    position:absolute;
+
+    width:24px;
+
+    height:24px;
+
+    background:#ffffff;
+
+    border-radius:50%;
+
+    left:3px;
+
+    transition:.3s;
+
+}
+
+.theme-checkbox:checked + .theme-label{
+
+    background:#2563eb;
+
+}
+
+.theme-checkbox:checked + .theme-label .toggle-ball{
+
+    transform:translateX(30px);
+
+}

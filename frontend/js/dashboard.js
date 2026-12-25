@@ -3,13 +3,226 @@
 ==========================================*/
 
 import { auth } from "../firebase/firebase-config.js";
-
+import { db } from "../firebase/firebase-config.js";
+import { loadWeather } from "./weather.js";
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 import {
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
+/*==========================================
+        DASHBOARD STATISTICS
+==========================================*/
+async function loadDashboardProfile(user) {
 
+    const profileImg = document.getElementById("profileImage");
+
+    if (!profileImg) return;
+
+    try {
+
+        const docRef = doc(db, "users", user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+
+            const profile = docSnap.data();
+
+            if (profile.image && profile.image.trim() !== "") {
+
+                profileImg.src = profile.image;
+                return;
+
+            }
+
+        }
+
+        if (user.photoURL) {
+
+            profileImg.src = user.photoURL;
+
+        }
+
+    } catch (error) {
+
+        console.error("Dashboard Profile Error:", error);
+
+        if (user.photoURL) {
+
+            profileImg.src = user.photoURL;
+
+        }
+
+    }
+
+}
+
+async function loadDashboardStats(uid) {
+
+    try {
+
+        const q = query(
+            collection(db, "trips"),
+            where("uid", "==", uid)
+        );
+
+        const snapshot = await getDocs(q);
+
+        const trips = snapshot.docs.map(doc => doc.data());
+
+        const totalTrips = trips.length;
+
+        let totalBudget = 0;
+
+        let upcomingTrips = 0;
+
+        const countries = new Set();
+
+        const today = new Date();
+
+        trips.forEach(trip => {
+
+            const budget = Number(trip.tripData.budget || 0);
+
+            totalBudget += budget;
+
+            countries.add(trip.tripData.destination);
+
+            const startDate =
+                new Date(trip.tripData.startDate);
+
+            if (startDate >= today) {
+
+                upcomingTrips++;
+
+            }
+
+        });
+
+        document.getElementById("totalTrips").textContent =
+            totalTrips;
+
+        document.getElementById("totalBudget").textContent =
+            `₹${totalBudget.toLocaleString("en-IN")}`;
+
+        document.getElementById("upcomingTrips").textContent =
+            upcomingTrips;
+
+        document.getElementById("countriesVisited").textContent =
+            countries.size;
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+/*==========================================
+        RECENT TRIPS
+==========================================*/
+
+async function loadRecentTrips(uid) {
+
+    try {
+
+        const q = query(
+            collection(db, "trips"),
+            where("uid", "==", uid)
+        );
+
+        const snapshot = await getDocs(q);
+
+        const container =
+            document.getElementById("recentTripsContainer");
+
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        snapshot.forEach(doc => {
+
+            const trip = doc.data().tripData;
+
+            container.innerHTML += `
+
+            <div class="trip-card">
+
+                <h3>${trip.destination}</h3>
+
+                <p>${trip.startDate} - ${trip.endDate}</p>
+
+                <p>Budget : ₹${trip.budget}</p>
+
+                <p>${trip.tripType}</p>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+function loadCurrentLocationWeather() {
+
+    if (!navigator.geolocation) {
+        console.log("Geolocation not supported");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async (position) => {
+
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        try {
+
+            // Reverse geocode to get city name
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+            );
+
+            const data = await response.json();
+
+            const city =
+                data.address.city ||
+                data.address.town ||
+                data.address.village;
+
+            if (city) {
+                loadWeather(city);
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    });
+
+}
 /*==========================================
         CURRENT USER
 ==========================================*/
@@ -40,6 +253,14 @@ document.addEventListener("DOMContentLoaded", () => {
         loadUserInfo(user);
 
         welcomeGreeting();
+        
+        loadDashboardProfile(user);
+
+        loadDashboardStats(user.uid);
+
+        loadRecentTrips(user.uid);
+        
+        loadCurrentLocationWeather();
 
     });
 
@@ -59,6 +280,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+/*==========================================
+        DASHBOARD STATISTICS
+==========================================*/
 
 /*==========================================
         LOAD USER
@@ -97,12 +321,6 @@ function loadUserInfo(user) {
     if (userRole) {
 
         userRole.textContent = "Traveler";
-
-    }
-
-    if (profileImage && user.photoURL) {
-
-        profileImage.src = user.photoURL;
 
     }
 
@@ -160,11 +378,6 @@ function logoutButton() {
 
     button.addEventListener("click", async () => {
 
-        const confirmLogout =
-            confirm("Do you want to logout?");
-
-        if (!confirmLogout) return;
-
         try {
 
             await signOut(auth);
@@ -221,17 +434,17 @@ if (aiButton) {
         DARK MODE (Coming Soon)
 ==========================================*/
 
-const moonButton = document.querySelectorAll(".nav-btn")[1];
+// const moonButton = document.querySelectorAll(".nav-btn")[1];
 
-if (moonButton) {
+// if (moonButton) {
 
-    moonButton.addEventListener("click", () => {
+//     moonButton.addEventListener("click", () => {
 
-        alert("Dark / Light Mode Coming Soon!");
+//         alert("Dark / Light Mode Coming Soon!");
 
-    });
+//     });
 
-}
+// }
 
 
 /*==========================================

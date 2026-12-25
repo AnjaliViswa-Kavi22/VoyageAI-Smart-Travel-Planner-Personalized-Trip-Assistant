@@ -19,7 +19,8 @@
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
+    <link rel="stylesheet" href="../css/theme.css">
+    <script type="module" src="../js/theme.js"></script>
     <!-- CSS -->
 
     <link rel="stylesheet"
@@ -130,13 +131,13 @@
 
                 </h1>
 
-                <p class="role">
+                <!-- <p class="role">
 
                     <i class="fa-solid fa-user"></i>
 
                     Premium Traveler
 
-                </p>
+                </p> -->
 
                 <div class="profile-info">
 
@@ -250,19 +251,19 @@
 
         <div class="stat-card">
 
-            <i class="fa-solid fa-plane"></i>
+    <i class="fa-solid fa-plane"></i>
 
-            <h2>18</h2>
+    <h2 id="totalTrips">0</h2>
 
-            <p>Total Trips</p>
+    <p>Total Trips</p>
 
-        </div>
+</div>
 
         <div class="stat-card">
 
             <i class="fa-solid fa-heart"></i>
 
-            <h2>12</h2>
+            <h2 id="savedTrips">0</h2>
 
             <p>Saved Trips</p>
 
@@ -272,7 +273,7 @@
 
             <i class="fa-solid fa-globe"></i>
 
-            <h2>7</h2>
+            <h2 id="countriesVisited">0</h2>
 
             <p>Countries Visited</p>
 
@@ -282,7 +283,7 @@
 
             <i class="fa-solid fa-star"></i>
 
-            <h2>Bali</h2>
+            <h2 id="favoriteDestination">None</h2>
 
             <p>Favorite Destination</p>
 
@@ -296,101 +297,92 @@
             ACCOUNT SETTINGS
     ============================ -->
 
-    <section class="settings-card">
+   <section class="settings-card">
 
-        <h2>
+    <h2>
 
-            <i class="fa-solid fa-gear"></i>
+        <i class="fa-solid fa-gear"></i>
 
-            Account Settings
+        Account Settings
 
-        </h2>
+    </h2>
 
-        <div class="settings-grid">
+    <div class="settings-grid">
 
-            <div class="setting-item">
+        <!-- Email Notifications -->
 
-                <span>
+        <div class="setting-item">
 
-                    <i class="fa-solid fa-bell"></i>
+            <span>
 
-                    Email Notifications
+                <i class="fa-solid fa-bell"></i>
 
-                </span>
+                Email Notifications
 
-                <label class="switch">
+            </span>
 
-                    <input type="checkbox" checked>
+            <label class="switch">
 
-                    <span class="slider"></span>
+                <input
+                    type="checkbox" "emailNotificationToggle">
 
-                </label>
+                <span class="slider"></span>
 
-            </div>
-
-            <div class="setting-item">
-
-                <span>
-
-                    <i class="fa-solid fa-moon"></i>
-
-                    Dark Mode
-
-                </span>
-
-                <label class="switch">
-
-                    <input type="checkbox">
-
-                    <span class="slider"></span>
-
-                </label>
-
-            </div>
-
-            <div class="setting-item">
-
-                <span>
-
-                    <i class="fa-solid fa-location-crosshairs"></i>
-
-                    Location Access
-
-                </span>
-
-                <label class="switch">
-
-                    <input type="checkbox" checked>
-
-                    <span class="slider"></span>
-
-                </label>
-
-            </div>
-
-            <div class="setting-item">
-
-                <span>
-
-                    <i class="fa-solid fa-shield-halved"></i>
-
-                    Two-Factor Authentication
-
-                </span>
-
-                <label class="switch">
-
-                    <input type="checkbox">
-
-                    <span class="slider"></span>
-
-                </label>
-
-            </div>
+            </label>
 
         </div>
 
-    </section>
+        <!-- Dark Mode -->
+
+        <div class="setting-item">
+
+            <span>
+
+                <i class="fa-solid fa-moon"></i>
+
+                Dark Mode
+
+            </span>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="themeToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <!-- Location Access -->
+
+        <div class="setting-item center-setting">
+
+            <span>
+
+                <i class="fa-solid fa-location-crosshairs"></i>
+
+                Location Access
+
+            </span>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="locationToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</section>
 
 
 
@@ -419,6 +411,7 @@
             Save Changes
 
         </button>
+        
 
         <button
             id="logoutBtn"
@@ -431,6 +424,7 @@
         </button>
 
     </section>
+    <p id="profileStatus" class="profile-status"></p>
 
 
 

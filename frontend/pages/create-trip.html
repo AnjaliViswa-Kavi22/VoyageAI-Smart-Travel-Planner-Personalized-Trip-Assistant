@@ -2,35 +2,71 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Create Trip | VoyageAI</title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../css/trip.css">
+
+    <link
+        rel="stylesheet"
+        href="../css/trip.css">
+
+    <link
+        rel="stylesheet"
+        href="../css/theme.css">
+
+    <!-- Theme Script -->
+
+    <script
+        type="module"
+        src="../js/theme.js"></script>
 
     <!-- Remix Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+        rel="stylesheet">
 
     <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
+
 </head>
 
 <body>
 
+    <!-- ===================================== -->
     <!-- Background Glow -->
+    <!-- ===================================== -->
+
     <div class="bg-glow glow1"></div>
+
     <div class="bg-glow glow2"></div>
 
-    <!-- ========================= -->
+    <!-- ===================================== -->
     <!-- Navbar -->
-    <!-- ========================= -->
+    <!-- ===================================== -->
 
     <header class="navbar">
+
+        <!-- Logo -->
 
         <div class="logo">
 
@@ -40,36 +76,86 @@
 
         </div>
 
+        <!-- Navigation -->
+
         <nav>
 
-            <a href="../index.html">Home</a>
+            <a href="../index.html">
 
-            <a href="dashboard.html">Dashboard</a>
+                Home
 
-            <a href="my-trips.html">My Trips</a>
+            </a>
 
-            <a href="profile.html">Profile</a>
+            <a href="dashboard.html">
+
+                Dashboard
+
+            </a>
+
+            <a href="my-trips.html">
+
+                My Trips
+
+            </a>
+
+            <a href="profile.html">
+
+                Profile
+
+            </a>
 
         </nav>
 
+        <!-- Premium Theme Toggle -->
+
+    <div class="theme-switch">
+
+        <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-checkbox">
+
+        <label
+            for="themeToggle"
+            class="theme-label">
+
+            <i class="fa-solid fa-sun sun"></i>
+
+            <i class="fa-solid fa-moon moon"></i>
+
+            <span class="toggle-ball"></span>
+
+        </label>
+
+    </div>
+
     </header>
 
-    <!-- ========================= -->
+    <!-- ===================================== -->
     <!-- Demo Banner -->
-    <!-- ========================= -->
+    <!-- ===================================== -->
 
-    <div id="demoBanner" class="demo-banner">
+    <div
+        id="demoBanner"
+        class="demo-banner">
 
-        🚀 <strong>Demo Mode</strong>
+        🚀
+
+        <strong>
+
+            Demo Mode
+
+        </strong>
 
         Explore VoyageAI without signing in.
+
         Your trip cannot be saved.
 
     </div>
 
-    <!-- ========================= -->
-    <!-- Hero -->
-    <!-- ========================= -->
+    <!-- ===================================== -->
+    <!-- Hero Section -->
+    <!-- ===================================== -->
 
     <section class="hero">
 
@@ -81,384 +167,620 @@
 
         <p>
 
-            Let AI design your perfect vacation
-            based on your destination, budget,
-            travel style and preferences.
+            Plan smarter with AI.
+
+            Choose your source, destination,
+            travel dates, budget, interests,
+            accommodation, transportation,
+            and let VoyageAI generate your
+            personalized itinerary in seconds.
 
         </p>
 
     </section>
+    <!-- ===================================== -->
+<!-- Main Container -->
+<!-- ===================================== -->
 
-    <!-- ========================= -->
-    <!-- Main Container -->
-    <!-- ========================= -->
+<section class="trip-container">
 
-    <section class="trip-container">
+    <!-- ===================================== -->
+    <!-- LEFT SIDE : TRIP FORM -->
+    <!-- ===================================== -->
 
-        <!-- LEFT SIDE -->
+    <div class="trip-form">
 
-        <div class="trip-form">
+        <h2>
 
-            <h2>
+            <i class="ri-map-pin-line"></i>
 
-                <i class="ri-map-pin-line"></i>
+            Trip Information
 
-                Trip Information
+        </h2>
 
-            </h2>
+        <!-- ===================================== -->
+        <!-- Source -->
+        <!-- ===================================== -->
 
-            <!-- Destination -->
+        <div class="input-group">
+
+            <label for="source">
+
+                Source
+
+            </label>
+
+            <input
+                type="text"
+                id="source"
+                list="sourceList"
+                placeholder="Search your source city">
+
+            <datalist id="sourceList">
+
+                <!-- Andhra Pradesh -->
+
+                <option value="Visakhapatnam">
+                <option value="Vijayawada">
+                <option value="Guntur">
+                <option value="Tirupati">
+                <option value="Kurnool">
+                <option value="Rajahmundry">
+                <option value="Nellore">
+                <option value="Kadapa">
+                <option value="Anantapur">
+                <option value="Ongole">
+
+                <!-- Telangana -->
+
+                <option value="Hyderabad">
+                <option value="Warangal">
+                <option value="Karimnagar">
+                <option value="Nizamabad">
+                <option value="Khammam">
+
+                <!-- Karnataka -->
+
+                <option value="Bangalore">
+                <option value="Mysore">
+                <option value="Mangalore">
+                <option value="Hubli">
+
+                <!-- Tamil Nadu -->
+
+                <option value="Chennai">
+                <option value="Coimbatore">
+                <option value="Madurai">
+                <option value="Salem">
+                <option value="Ooty">
+
+                <!-- Kerala -->
+
+                <option value="Kochi">
+                <option value="Munnar">
+                <option value="Alleppey">
+                <option value="Kovalam">
+
+                <!-- Major Cities -->
+
+                <option value="Mumbai">
+                <option value="Delhi">
+                <option value="Pune">
+                <option value="Jaipur">
+                <option value="Ahmedabad">
+                <option value="Surat">
+                <option value="Lucknow">
+                <option value="Nagpur">
+                <option value="Kolkata">
+                <option value="Bhubaneswar">
+
+            </datalist>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Destination -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="destination">
+
+                Destination
+
+            </label>
+
+            <input
+                type="text"
+                id="destination"
+                list="destinationList"
+                placeholder="Search your destination">
+
+            <datalist id="destinationList">
+
+                <!-- India -->
+
+                <option value="Goa">
+                <option value="Ooty">
+                <option value="Munnar">
+                <option value="Coorg">
+                <option value="Manali">
+                <option value="Shimla">
+                <option value="Kashmir">
+                <option value="Ladakh">
+                <option value="Darjeeling">
+                <option value="Jaipur">
+                <option value="Agra">
+                <option value="Varanasi">
+                <option value="Rishikesh">
+                <option value="Amritsar">
+                <option value="Andaman">
+                <option value="Lakshadweep">
+
+                <!-- International -->
+
+                <option value="Dubai">
+                <option value="Bali">
+                <option value="Singapore">
+                <option value="Thailand">
+                <option value="Malaysia">
+                <option value="Japan">
+                <option value="South Korea">
+                <option value="Paris">
+                <option value="London">
+                <option value="Switzerland">
+                <option value="Maldives">
+                <option value="Italy">
+                <option value="New York">
+                <option value="Australia">
+
+            </datalist>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Travel Dates -->
+        <!-- ===================================== -->
+
+        <div class="two-column">
 
             <div class="input-group">
 
-                <label>
+                <label for="startDate">
 
-                    Destination
-
-                </label>
-
-                <select id="destination">
-
-                    <option value="">Choose Destination</option>
-
-                    <option value="Bali">Bali</option>
-
-                    <option value="Paris">Paris</option>
-
-                    <option value="Switzerland">Switzerland</option>
-
-                    <option value="Maldives">Maldives</option>
-
-                    <option value="Dubai">Dubai</option>
-
-                    <option value="Japan">Japan</option>
-
-                </select>
-
-            </div>
-
-            <!-- Dates -->
-
-            <div class="two-column">
-
-                <div class="input-group">
-
-                    <label>
-
-                        Start Date
-
-                    </label>
-
-                    <input type="date" id="startDate">
-
-                </div>
-
-                <div class="input-group">
-
-                    <label>
-
-                        End Date
-
-                    </label>
-
-                    <input type="date" id="endDate">
-
-                </div>
-
-            </div>
-
-            <!-- Budget -->
-
-            <div class="input-group">
-
-                <label>
-
-                    Budget (₹)
+                    Start Date
 
                 </label>
 
                 <input
-                    type="number"
-                    id="budget"
-                    placeholder="Example : 50000">
+                    type="date"
+                    id="startDate">
 
             </div>
-
-            <!-- Travelers -->
 
             <div class="input-group">
 
-                <label>
+                <label for="endDate">
 
-                    Travelers
-
-                </label>
-
-                <select id="travelers">
-
-                    <option>1</option>
-
-                    <option>2</option>
-
-                    <option>3</option>
-
-                    <option>4</option>
-
-                    <option>5+</option>
-
-                </select>
-
-            </div>
-                        <!-- Trip Type -->
-
-            <div class="input-group">
-
-                <label>
-
-                    Trip Type
+                    End Date
 
                 </label>
 
-                <select id="tripType">
-
-                    <option value="Solo">🧍 Solo</option>
-
-                    <option value="Couple">❤️ Couple</option>
-
-                    <option value="Family">👨‍👩‍👧‍👦 Family</option>
-
-                    <option value="Friends">👫 Friends</option>
-
-                    <option value="Business">💼 Business</option>
-
-                </select>
-
-            </div>
-
-            <!-- Travel Interest -->
-
-            <div class="input-group">
-
-                <label>
-
-                    Travel Interest
-
-                </label>
-
-                <select id="interest">
-
-                    <option value="Adventure">🏕 Adventure</option>
-
-                    <option value="Romantic">❤️ Romantic</option>
-
-                    <option value="Luxury">💎 Luxury</option>
-
-                    <option value="Culture">🏛 Culture</option>
-
-                    <option value="Nature">🌿 Nature</option>
-
-                </select>
-
-            </div>
-
-            <!-- Accommodation -->
-
-            <div class="input-group">
-
-                <label>
-
-                    Accommodation
-
-                </label>
-
-                <select id="hotel">
-
-                    <option>3 Star Hotel</option>
-
-                    <option>4 Star Hotel</option>
-
-                    <option>5 Star Hotel</option>
-
-                    <option>Resort</option>
-
-                    <option>Villa</option>
-
-                </select>
-
-            </div>
-
-            <!-- Transport -->
-
-            <div class="input-group">
-
-                <label>
-
-                    Transportation
-
-                </label>
-
-                <select id="transport">
-
-                    <option>Flight</option>
-
-                    <option>Train</option>
-
-                    <option>Bus</option>
-
-                    <option>Car Rental</option>
-
-                </select>
-
-            </div>
-
-            <!-- Button -->
-
-            <button class="generate-btn">
-
-                <i class="ri-magic-line"></i>
-
-                Generate My Trip
-
-            </button>
-
-        </div>
-
-        <!-- RIGHT SIDE -->
-
-        <div class="preview-card">
-
-            <h2>
-
-                ✨ AI Preview
-
-            </h2>
-
-            <div class="preview-image">
-
-                <img
-                    id="previewImage"
-                    src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1"
-                    alt="Destination">
-
-            </div>
-
-            <div class="preview-content">
-
-                <h3 id="previewTitle">
-
-                    Bali Adventure
-
-                </h3>
-
-                <p>
-
-                    📅
-
-                    <span id="previewDays">
-
-                        5 Days
-
-                    </span>
-
-                </p>
-
-                <p>
-
-                    💰
-
-                    <span id="previewBudget">
-
-                        ₹50,000
-
-                    </span>
-
-                </p>
-
-                <p>
-
-                    👥
-
-                    <span id="previewTravelers">
-
-                        2 Travelers
-
-                    </span>
-
-                </p>
-
-                <p>
-
-                    🚶
-
-                    <span id="previewTripType">
-
-                        Solo
-
-                    </span>
-
-                </p>
-
-                <p>
-
-                    🎯
-
-                    <span id="previewInterest">
-
-                        Adventure
-
-                    </span>
-
-                </p>
-
-                <div class="features">
-
-                    <div>
-
-                        ✈ Flights
-
-                    </div>
-
-                    <div>
-
-                        🏨 Hotels
-
-                    </div>
-
-                    <div>
-
-                        🍽 Restaurants
-
-                    </div>
-
-                    <div>
-
-                        🌦 Weather
-
-                    </div>
-
-                    <div>
-
-                        📍 Attractions
-
-                    </div>
-
-                    <div>
-
-                        🤖 AI Itinerary
-
-                    </div>
-
-                </div>
+                <input
+                    type="date"
+                    id="endDate">
 
             </div>
 
         </div>
 
-    </section>
+        <!-- ===================================== -->
+        <!-- Budget -->
+        <!-- ===================================== -->
 
-    <!-- JS -->
+        <div class="input-group">
 
-    <script src="../js/trip.js"></script>
+            <label for="budget">
+
+                Budget (₹)
+
+            </label>
+
+            <input
+                type="number"
+                id="budget"
+                placeholder="Example : 50000">
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Travelers -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="travelers">
+
+                Travelers
+
+            </label>
+
+            <select id="travelers">
+
+                <option value="1">1 Traveler</option>
+
+                <option value="2">2 Travelers</option>
+
+                <option value="3">3 Travelers</option>
+
+                <option value="4">4 Travelers</option>
+
+                <option value="5">5 Travelers</option>
+
+                <option value="6">6+ Travelers</option>
+
+            </select>
+
+        </div>
+                <!-- ===================================== -->
+        <!-- Trip Type -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="tripType">
+
+                Trip Type
+
+            </label>
+
+            <select id="tripType">
+
+                <option value="">Select Trip Type</option>
+
+                <option value="Solo">🧍 Solo</option>
+
+                <option value="Couple">❤️ Couple</option>
+
+                <option value="Family">👨‍👩‍👧‍👦 Family</option>
+
+                <option value="Friends">👫 Friends</option>
+
+                <option value="Business">💼 Business</option>
+
+            </select>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Travel Interest -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="interest">
+
+                Travel Interest
+
+            </label>
+
+            <select id="interest">
+
+                <option value="">Select Interest</option>
+
+                <option value="Adventure">🏕 Adventure</option>
+
+                <option value="Nature">🌿 Nature</option>
+
+                <option value="Romantic">❤️ Romantic</option>
+
+                <option value="Luxury">💎 Luxury</option>
+
+                <option value="Culture">🏛 Culture</option>
+
+                <option value="Beach">🏖 Beach</option>
+
+                <option value="Wildlife">🦁 Wildlife</option>
+
+                <option value="Food">🍜 Food & Cuisine</option>
+
+                <option value="Shopping">🛍 Shopping</option>
+
+                <option value="Spiritual">🛕 Spiritual</option>
+
+            </select>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Accommodation -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="hotel">
+
+                Accommodation
+
+            </label>
+
+            <select id="hotel">
+
+                <option value="">Select Accommodation</option>
+
+                <option value="3 Star Hotel">⭐⭐⭐ 3 Star Hotel</option>
+
+                <option value="4 Star Hotel">⭐⭐⭐⭐ 4 Star Hotel</option>
+
+                <option value="5 Star Hotel">⭐⭐⭐⭐⭐ 5 Star Hotel</option>
+
+                <option value="Resort">🏝 Resort</option>
+
+                <option value="Villa">🏡 Villa</option>
+
+                <option value="Hostel">🛏 Hostel</option>
+
+                <option value="Homestay">🏠 Homestay</option>
+
+            </select>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Transportation -->
+        <!-- ===================================== -->
+
+        <div class="input-group">
+
+            <label for="transport">
+
+                Preferred Transportation
+
+            </label>
+
+            <select id="transport">
+
+                <option value="">Select Transportation</option>
+
+                <option value="Flight">✈ Flight</option>
+
+                <option value="Train">🚆 Train</option>
+
+                <option value="Bus">🚌 Bus</option>
+
+                <option value="Car">🚗 Car</option>
+
+                <option value="Bike">🏍 Bike</option>
+
+            </select>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Generate Button -->
+        <!-- ===================================== -->
+
+        <button
+            id="generateTripBtn"
+            class="generate-btn">
+
+            <i class="ri-magic-line"></i>
+
+            Generate My AI Trip
+
+        </button>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- END OF TRIP FORM -->
+    <!-- ===================================== -->
+         <!-- ===================================== -->
+    <!-- RIGHT SIDE : AI PREVIEW -->
+    <!-- ===================================== -->
+
+    <div class="preview-card">
+
+        <h2>
+
+            ✨ AI Trip Preview
+
+        </h2>
+
+        <!-- Preview Image -->
+
+        <div class="preview-image">
+
+            <img
+                id="previewImage"
+                src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=1200&auto=format&fit=crop"
+                alt="Destination Preview">
+
+        </div>
+
+        <!-- Preview Content -->
+
+        <div class="preview-content">
+
+            <h3 id="previewTitle">
+    Your Upcoming Journey
+</h3>
+
+            <p>
+
+                🚩 <strong>Source</strong>
+
+                <span id="previewSource">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                📍 <strong>Destination</strong>
+
+                <span id="previewDestination">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                📅 <strong>Travel Dates</strong>
+
+                <span id="previewDates">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                💰 <strong>Budget</strong>
+
+                <span id="previewBudget">
+
+                    ₹0
+
+                </span>
+
+            </p>
+
+            <p>
+
+                👥 <strong>Travelers</strong>
+
+                <span id="previewTravelers">
+
+                    1 Traveler
+
+                </span>
+
+            </p>
+
+            <p>
+
+                🚶 <strong>Trip Type</strong>
+
+                <span id="previewTripType">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                🎯 <strong>Interest</strong>
+
+                <span id="previewInterest">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                🏨 <strong>Accommodation</strong>
+
+                <span id="previewHotel">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+            <p>
+
+                🚗 <strong>Transport</strong>
+
+                <span id="previewTransport">
+
+                    Not Selected
+
+                </span>
+
+            </p>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- Features -->
+        <!-- ===================================== -->
+
+        <div class="features">
+
+            <div>
+
+                ✈ Flights
+
+            </div>
+
+            <div>
+
+                🏨 Hotels
+
+            </div>
+
+            <div>
+
+                🍽 Restaurants
+
+            </div>
+
+            <div>
+
+                🌦 Weather
+
+            </div>
+
+            <div>
+
+                🗺 Maps
+
+            </div>
+
+            <div>
+
+                💸 Budget Planner
+
+            </div>
+
+            <div>
+
+                📄 PDF Itinerary
+
+            </div>
+
+            <div>
+
+                🤖 AI Planner
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- JavaScript -->
+<!-- ===================================== -->
+
+<script src="../js/trip.js"></script>
 
 </body>
 

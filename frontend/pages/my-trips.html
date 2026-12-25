@@ -13,7 +13,11 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/theme.css">
+    <script type="module" src="../js/theme.js"></script>
+    <script type="module" src="../js/my-trips.js"></script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/my-trips.css">
@@ -22,315 +26,159 @@
 
 <body>
 
-<!-- ===========================
-        NAVBAR
-=========================== -->
+    <!-- ===========================
+            NAVBAR
+    =========================== -->
 
-<nav class="navbar">
+    <nav class="navbar">
 
-    <div class="logo">
+        <div class="logo">
 
-        <i class="fa-solid fa-earth-asia"></i>
+            <i class="fa-solid fa-earth-asia"></i>
 
-        <span>VoyageAI</span>
-
-    </div>
-
-    <ul class="nav-links">
-
-        <li><a href="dashboard.html">Dashboard</a></li>
-
-        <li><a href="create-trip.html">Create Trip</a></li>
-
-        <li class="active"><a href="#">My Trips</a></li>
-
-        <li><a href="profile.html">Profile</a></li>
-
-    </ul>
-
-</nav>
-
-
-<!-- ===========================
-        HEADER
-=========================== -->
-
-<section class="page-header">
-
-    <h1>My Trips</h1>
-
-    <p>
-        View, search and manage all your saved travel plans.
-    </p>
-
-</section>
-
-
-<!-- ===========================
-        SEARCH BAR
-=========================== -->
-
-<section class="search-section">
-
-    <div class="search-box">
-
-        <i class="fa-solid fa-magnifying-glass"></i>
-
-        <input
-        type="text"
-        id="searchTrip"
-        placeholder="Search destination...">
-
-    </div>
-
-</section>
-
-
-<!-- ===========================
-        FILTERS
-=========================== -->
-
-<section class="filters">
-
-    <select id="filterType">
-
-        <option value="">Trip Type</option>
-
-        <option>Solo</option>
-
-        <option>Couple</option>
-
-        <option>Friends</option>
-
-        <option>Family</option>
-
-        <option>Business</option>
-
-    </select>
-
-    <select id="filterInterest">
-
-        <option value="">Travel Interest</option>
-
-        <option>Adventure</option>
-
-        <option>Luxury</option>
-
-        <option>Nature</option>
-
-        <option>Culture</option>
-
-        <option>Romantic</option>
-
-    </select>
-
-</section>
-
-
-<!-- ===========================
-        MY TRIPS GRID
-=========================== -->
-
-<section class="trips-grid">
-
-    <!-- CARD 1 -->
-
-    <div class="trip-card">
-
-        <img src="../images/bali.jpg" alt="">
-
-        <div class="trip-content">
-
-            <h2>Bali Adventure</h2>
-
-            <p>
-
-                <i class="fa-solid fa-calendar-days"></i>
-
-                10 Jul - 15 Jul
-
-            </p>
-
-            <p>
-
-                <i class="fa-solid fa-users"></i>
-
-                Couple
-
-            </p>
-
-            <p>
-
-                <i class="fa-solid fa-wallet"></i>
-
-                ₹55,000
-
-            </p>
-
-            <div class="trip-buttons">
-
-                <button class="view-btn">
-
-                    View
-
-                </button>
-
-                <button class="delete-btn">
-
-                    Delete
-
-                </button>
-
-            </div>
+            <span>VoyageAI</span>
 
         </div>
 
-    </div>
+        <ul class="nav-links">
 
+            <li><a href="dashboard.html">Dashboard</a></li>
 
-    <!-- CARD 2 -->
+            <li><a href="create-trip.html">Create Trip</a></li>
 
-    <div class="trip-card">
+            <li class="active"><a href="#">My Trips</a></li>
 
-        <img src="../images/japan.jpg" alt="">
+            <li><a href="profile.html">Profile</a></li>
 
-        <div class="trip-content">
+        </ul>
 
-            <h2>Japan Luxury</h2>
+    </nav>
 
-            <p>
+    <!-- ===========================
+            HEADER
+    =========================== -->
 
-                <i class="fa-solid fa-calendar-days"></i>
+    <section class="page-header">
 
-                05 Aug - 12 Aug
+        <h1>My Trips</h1>
 
-            </p>
+        <p>
+            View, search and manage all your saved travel plans.
+        </p>
 
-            <p>
+    </section>
 
-                <i class="fa-solid fa-users"></i>
+    <!-- ===========================
+            SEARCH BAR
+    =========================== -->
 
-                Friends
+    <section class="search-section">
 
-            </p>
+        <div class="search-box">
 
-            <p>
+            <i class="fa-solid fa-magnifying-glass"></i>
 
-                <i class="fa-solid fa-wallet"></i>
-
-                ₹1,20,000
-
-            </p>
-
-            <div class="trip-buttons">
-
-                <button class="view-btn">
-
-                    View
-
-                </button>
-
-                <button class="delete-btn">
-
-                    Delete
-
-                </button>
-
-            </div>
+            <input
+                type="text"
+                id="searchTrip"
+                placeholder="Search destination...">
 
         </div>
 
-    </div>
+    </section>
+
+    <!-- ===========================
+            FILTERS
+    =========================== -->
+
+    <section class="filters">
+
+        <select id="filterType">
+
+            <option value="">Trip Type</option>
+
+            <option>Solo</option>
+
+            <option>Couple</option>
+
+            <option>Friends</option>
+
+            <option>Family</option>
+
+            <option>Business</option>
+
+        </select>
+
+        <select id="filterInterest">
+
+            <option value="">Travel Interest</option>
+
+            <option>Adventure</option>
+
+            <option>Luxury</option>
+
+            <option>Nature</option>
+
+            <option>Culture</option>
+
+            <option>Romantic</option>
+
+        </select>
+
+    </section>
+
+    <!-- ===========================
+            MY TRIPS GRID
+    =========================== -->
+
+    <section
+        class="trips-grid"
+        id="tripsGrid">
+
+        <!-- Firestore trips will be loaded here -->
 
 
-    <!-- CARD 3 -->
+    </section>
 
-    <div class="trip-card">
+    <!-- ===========================
+            EMPTY STATE
+    =========================== -->
 
-        <img src="../images/switzerland.jpg" alt="">
+    <section
+        class="empty-state"
+        style="display:none;">
 
-        <div class="trip-content">
+        <i class="fa-solid fa-plane-circle-xmark"></i>
 
-            <h2>Switzerland Nature</h2>
+        <h2>No Trips Found</h2>
 
-            <p>
+        <p>
 
-                <i class="fa-solid fa-calendar-days"></i>
+            Your saved trips will appear here.
 
-                20 Sep - 28 Sep
+        </p>
 
-            </p>
+    </section>
 
-            <p>
+    <!-- ===========================
+            FOOTER
+    =========================== -->
 
-                <i class="fa-solid fa-users"></i>
+    <footer>
 
-                Family
+        © 2026 VoyageAI • Smart AI Travel Planner
 
-            </p>
+    </footer>
 
-            <p>
+    <!-- ===========================
+            JAVASCRIPT
+    =========================== -->
 
-                <i class="fa-solid fa-wallet"></i>
-
-                ₹2,10,000
-
-            </p>
-
-            <div class="trip-buttons">
-
-                <button class="view-btn">
-
-                    View
-
-                </button>
-
-                <button class="delete-btn">
-
-                    Delete
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ===========================
-        EMPTY STATE
-=========================== -->
-
-<section class="empty-state">
-
-    <i class="fa-solid fa-plane-circle-xmark"></i>
-
-    <h2>No Trips Found</h2>
-
-    <p>
-
-        Your saved trips will appear here.
-
-    </p>
-
-</section>
-
-
-<!-- ===========================
-        FOOTER
-=========================== -->
-
-<footer>
-
-    © 2026 VoyageAI • Smart AI Travel Planner
-
-</footer>
-
-
-<script src="../js/my-trips.js"></script>
+    <script
+        type="module"
+        src="../js/my-trips.js">
+    </script>
 
 </body>
+
 </html>

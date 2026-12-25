@@ -1,19 +1,31 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+import {
+    getAuth,
+    GoogleAuthProvider
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+import {
+    getFirestore
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "API_KEY",
-    authDomain: "voyageai-94a59.firebaseapp.com",
-    projectId: "voyageai-94a59",
-    storageBucket: "voyageai-94a59.firebasestorage.app",
-    messagingSenderId: "670572205949",
-    appId: "1:670572205949:web:9862a09e9500f607059e14",
-    measurementId: "G-XX67P1JN5X"
+    apiKey: "AIzaSyBT1Mvw7CUqeVTr8CLXS_QBgT1Ix-EqRaY",
+    authDomain: "voyage-ai-827a1.firebaseapp.com",
+    projectId: "voyage-ai-827a1",
+    storageBucket: "voyage-ai-827a1.firebasestorage.app",
+    messagingSenderId: "819676714606",
+    appId: "1:819676714606:web:1786a4390055394bdd787f"
 };
 
 const app = initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+export const auth = getAuth(app);
 
-export { auth, googleProvider };
+export const db = getFirestore(app);
+
+export const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+    prompt: "select_account"
+});

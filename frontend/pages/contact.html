@@ -8,11 +8,15 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/contact.css">
-
+    <link rel="stylesheet" href="../css/theme.css">
+    <script type="module" src="../js/theme.js"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
+
 <body>
 
 <!-- ================= NAVBAR ================= -->
@@ -54,97 +58,6 @@
 <!-- ================= CONTACT ================= -->
 
 <section class="contact-section">
-
-    <!-- Left Side -->
-
-    <div class="contact-info">
-
-        <h2>Get In Touch</h2>
-
-        <p>
-            We'd love to hear from you.
-            Fill out the form and we'll respond as soon as possible.
-        </p>
-
-        <div class="info-card">
-
-            <i class="fa-solid fa-location-dot"></i>
-
-            <div>
-
-                <h4>Office</h4>
-
-                <p>
-                    RGUKT Ongole Campus<br>
-                    Andhra Pradesh, India
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="info-card">
-
-            <i class="fa-solid fa-phone"></i>
-
-            <div>
-
-                <h4>Phone</h4>
-
-                <p>+91 9876543210</p>
-
-            </div>
-
-        </div>
-
-        <div class="info-card">
-
-            <i class="fa-solid fa-envelope"></i>
-
-            <div>
-
-                <h4>Email</h4>
-
-                <p>support@voyageai.com</p>
-
-            </div>
-
-        </div>
-
-        <div class="info-card">
-
-            <i class="fa-solid fa-clock"></i>
-
-            <div>
-
-                <h4>Working Hours</h4>
-
-                <p>
-                    Monday - Friday<br>
-                    9:00 AM - 6:00 PM
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- Social -->
-
-        <div class="social-icons">
-
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-
-            <a href="#"><i class="fab fa-instagram"></i></a>
-
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-
-            <a href="#"><i class="fab fa-x-twitter"></i></a>
-
-            <a href="#"><i class="fab fa-github"></i></a>
-
-        </div>
-
-    </div>
 
     <!-- Right Side -->
 
@@ -261,17 +174,7 @@
 
     <h2>Find Us</h2>
 
-    <div class="map-placeholder">
-
-        <i class="fa-solid fa-map-location-dot"></i>
-
-        <h3>Google Maps</h3>
-
-        <p>
-            Google Maps will be integrated in the next phase.
-        </p>
-
-    </div>
+    <div id="contactMap"></div>
 
 </section>
 
@@ -302,15 +205,16 @@
         <h3>VoyageAI</h3>
 
         <p>
-
             Smart Travel Planner & Personalized Trip Assistant
-
         </p>
 
         <p>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:support.voyageai@gmail.com">support.voyageai@gmail.com</a>
+        </p>
 
+        <p>
             © 2026 VoyageAI. All Rights Reserved.
-
         </p>
 
     </div>

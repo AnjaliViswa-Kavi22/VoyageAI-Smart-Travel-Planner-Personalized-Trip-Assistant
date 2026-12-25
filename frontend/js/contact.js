@@ -231,3 +231,19 @@ contactForm.addEventListener("submit", async function (e) {
         `<i class="fa-solid fa-paper-plane"></i> Send Message`;
 
 });
+const latitude = 15.8306714;
+const longitude = 80.3544276;
+
+const map = L.map("contactMap").setView([latitude, longitude], 17);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+).addTo(map);
+
+L.marker([latitude, longitude])
+    .addTo(map)
+    .bindPopup("<b>VoyageAI</b><br>Chirala, Andhra Pradesh")
+    .openPopup();
