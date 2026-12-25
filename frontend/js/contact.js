@@ -165,7 +165,7 @@ contactForm.addEventListener("submit", async function (e) {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/contact", {
+        const response = await fetch("https://voyage-ai-smart-travel-planner-pers-jet.vercel.app/contact", {
 
             method: "POST",
 

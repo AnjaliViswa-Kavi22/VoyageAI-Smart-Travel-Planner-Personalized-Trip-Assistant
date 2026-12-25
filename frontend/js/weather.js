@@ -4,7 +4,7 @@ export async function loadWeather(destination) {
         console.log("Loading weather for:", destination);
 
         const response = await fetch(
-            `http://127.0.0.1:5000/weather/${encodeURIComponent(destination)}`
+            `https://voyage-ai-smart-travel-planner-pers-jet.vercel.app/weather/${encodeURIComponent(destination)}`
         );
 
         const data = await response.json();

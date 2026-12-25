@@ -1,8 +1,15 @@
-// 
+
+let map = null;
+
 async function getCoordinates(city) {
+
     const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(city)}`
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(city)}`
     );
+
+    if (!response.ok) {
+        throw new Error("Location search failed");
+    }
 
     const data = await response.json();
 
@@ -18,62 +25,117 @@ async function getCoordinates(city) {
 
 export async function loadMap(source, destination) {
 
-    const sourceCoords = await getCoordinates(source);
-    const destCoords = await getCoordinates(destination);
+    const distanceEl = document.getElementById("distance");
+    const durationEl = document.getElementById("duration");
 
-    const map = L.map("tripMap");
+    try {
 
-    L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            attribution: "&copy; OpenStreetMap contributors"
+        distanceEl.textContent = "Calculating...";
+        durationEl.textContent = "Calculating...";
+
+        const sourceCoords = await getCoordinates(source);
+        const destCoords = await getCoordinates(destination);
+
+        // Remove existing map
+        if (map) {
+            map.remove();
         }
-    ).addTo(map);
 
-    // Source marker
-    L.marker(sourceCoords)
-        .addTo(map)
-        .bindPopup(source);
+        // Initialize map
+        map = L.map("tripMap");
 
-    // Destination marker
-    L.marker(destCoords)
-        .addTo(map)
-        .bindPopup(destination);
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
 
-    // Fit map to both markers
-    map.fitBounds([
-        sourceCoords,
-        destCoords
-    ]);
+        // Source marker
+        const sourcePopup = document.createElement("span");
+        sourcePopup.textContent = source;
 
-    // Get route
-    const response = await fetch(
-        "https://api.openrouteservice.org/v2/directions/driving-car/geojson",
-        {
-            method: "POST",
-            headers: {
-                "Authorization": API_KEY,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                coordinates: [
-                    [sourceCoords[1], sourceCoords[0]],
-                    [destCoords[1], destCoords[0]]
-                ]
-            })
+        L.marker(sourceCoords)
+            .addTo(map)
+            .bindPopup(sourcePopup);
+
+        // Destination marker
+        const destPopup = document.createElement("span");
+        destPopup.textContent = destination;
+
+        L.marker(destCoords)
+            .addTo(map)
+            .bindPopup(destPopup);
+
+        map.fitBounds(
+            [sourceCoords, destCoords],
+            { padding: [30, 30] }
+        );
+
+        // Request route from Flask backend
+        const response = await fetch(
+            "https://voyage-ai-smart-travel-planner-pers-jet.vercel.app/get-route",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    coordinates: [
+                        [sourceCoords[1], sourceCoords[0]],
+                        [destCoords[1], destCoords[0]]
+                    ]
+                })
+            }
+        );
+
+        const route = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                route.error || "Route request failed"
+            );
         }
-    );
 
-    const route = await response.json();
+        if (!route.features?.length) {
+            throw new Error("No route found");
+        }
 
-    // Draw route
-    L.geoJSON(route).addTo(map);
+        // Draw blue route line
+        const routeLayer = L.geoJSON(route, {
+            style: {
+                color: "#2563eb",
+                weight: 5,
+                opacity: 0.9
+            }
+        }).addTo(map);
 
-    const summary = route.features[0].properties.summary;
+        map.fitBounds(routeLayer.getBounds(), {
+            padding: [30, 30]
+        });
 
-    document.getElementById("distance").textContent =
-        (summary.distance / 1000).toFixed(1) + " km";
+        const summary =
+            route.features[0].properties.summary;
 
-    document.getElementById("duration").textContent =
-        Math.round(summary.duration / 60) + " mins";
+        // Distance in kilometres
+        distanceEl.textContent =
+            (summary.distance / 1000).toFixed(1) + " km";
+
+        // Travel duration
+        const totalMinutes =
+            Math.round(summary.duration / 60);
+
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+
+        durationEl.textContent =
+            `${hours} hrs ${minutes} mins`;
+
+    } catch (error) {
+
+        console.error("Route Error:", error);
+
+        distanceEl.textContent = "Unavailable";
+        durationEl.textContent = "Unavailable";
+    }
 }

@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const trip = JSON.parse(sessionStorage.getItem("tripData"));
 
-    loadMap(trip.destination);
+    // loadMap(trip.destination);
 });
 
 
@@ -260,7 +260,7 @@ function displayBudget(aiData) {
    FLASK API CONFIG
 ========================================== */
 
-const API_URL = "http://127.0.0.1:5000/generate-trip";
+const API_URL = "https://voyage-ai-smart-travel-planner-pers-jet.vercel.app/generate-trip";
 
 
 /* ==========================================
