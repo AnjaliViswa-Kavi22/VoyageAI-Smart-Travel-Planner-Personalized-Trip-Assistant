@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-
+import { FIREBASE_API_KEY } from "./firebase-env.js";
 import {
     getAuth,
     GoogleAuthProvider
@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBT1Mvw7CUqeVTr8CLXS_QBgT1Ix-EqRaY",
+    apiKey: FIREBASE_API_KEY,
     authDomain: "voyage-ai-827a1.firebaseapp.com",
     projectId: "voyage-ai-827a1",
     storageBucket: "voyage-ai-827a1.firebasestorage.app",

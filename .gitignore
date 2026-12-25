@@ -1,0 +1,10 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase local configuration
+frontend/firebase/firebase-env.js
+
+# Dependencies
+node_modules/
